@@ -1,17 +1,15 @@
 package com.eventizy.model;
 
-import com.google.errorprone.annotations.InlineMeValidationDisabled;
 import jakarta.persistence.*;
 import lombok.*;
-
 import java.util.UUID;
 
 @Entity
-@Table(name = "inventory_units")
+@Table(name = "ticket_types")
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor
 @Builder
-public class InventoryUnit {
+public class TicketType {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -22,14 +20,14 @@ public class InventoryUnit {
     private Event event;
 
     @Column(nullable = false)
-    private int name;
+    private String name; // "General Admission", "VIP"
 
     @Column(nullable = false)
     private int totalCapacity;
 
     @Column(nullable = false)
-    private int availableCapacity;
+    private int remaining;
 
-    @Version
-    private Long version;
+    // Note: no @Version here — we're using pessimistic locking (SELECT FOR UPDATE)
+    // for this entity instead, since that's the concurrency strategy for Phase 1.
 }
